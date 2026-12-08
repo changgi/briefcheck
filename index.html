@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefcheck — 지시문이 실행되는지</title>
+<meta name="description" content="CLAUDE.md·AGENTS.md를 붙여넣으면 여섯 축(목적·구조·실행·검증·경계·주의)과 실행을 막는 자리(미확정 표식·비밀값·상충)를 검사하고 빠진 섹션의 골격을 돌려줍니다. 문서는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/briefcheck/">
+<meta name="theme-color" content="#f4f2ea">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Briefcheck">
+<meta property="og:title" content="지시문이 실행되는지">
+<meta property="og:description" content="지침 문서의 여섯 축과 실행을 막는 자리를 검사합니다. 붙여넣은 문서는 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/briefcheck/">
+<meta property="og:image" content="https://changgi.github.io/briefcheck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Briefcheck 화면 — 지침 채점표와 여섯 축">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Briefcheck — 지시문이 실행되는지">
+<meta name="twitter:description" content="여섯 축과 실행을 막는 자리로 지침을 검사합니다. 문서는 브라우저 안에만.">
+<meta name="twitter:image" content="https://changgi.github.io/briefcheck/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #1e3d34; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">지침 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Briefcheck 홈">
+      <span class="brand__mark" aria-hidden="true">BC</span>
+      <span class="brand__name"><b>Briefcheck</b><span>지시문 검사</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">지침</a>
+      <a href="#diagnosis">진단</a>
+      <a href="#axes">축</a>
+      <a href="#draft">골격</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+      <a href="https://github.com/changgi/briefcheck">소스</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Instructions, checked</p>
+      <h1 id="hero-title">지시문이<br><em>실행되는지</em></h1>
+      <p class="lede">CLAUDE.md·AGENTS.md를 붙여넣으면 여섯 축(목적·구조·실행·검증·경계·함정)과 실행을 막는 자리(미확정 표식·비밀값·상충)를 검사하고, 빠진 섹션의 골격을 돌려줍니다. 문서를 고쳐 쓰지는 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="load-sample" type="button">표본 검사하기</button>
+        <a class="btn ghost" href="#input">내 지침 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>6</b><span>축</span></li>
+        <li><b>22</b><span>판정 규칙</span></li>
+        <li><b>0</b><span>전송</span></li>
+        <li><b>0</b><span>자동 수정</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 지침 채점 요약">
+      <div class="specimen__head">
+        <b>CLAUDE.md · 표본</b>
+        <span>36줄 · 440토큰</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__score">
+          <span class="grade">C</span>
+          <span class="specimen__num">67.5</span>
+          <span class="specimen__unit">/ 100<br>적용 전 수정 필요</span>
+        </div>
+        <ul class="axis-mini" aria-label="여섯 축">
+          <li data-on="1"><i></i>목적</li>
+          <li data-on="1"><i></i>구조</li>
+          <li data-on="1"><i></i>실행</li>
+          <li data-on="0"><i></i>검증</li>
+          <li data-on="1"><i></i>경계</li>
+          <li data-on="1"><i></i>함정</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>막는 것</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>미확정 표식</td><td>2</td></tr>
+            <tr><td>상충하는 지시</td><td>1</td></tr>
+            <tr><td>모호한 표현</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>축 <b>5 / 6</b></span><span>차단 <b>2</b></span><span>전송 <b>0</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 입력</p>
+      <h2 id="input-title">지침을 그대로 붙여넣으세요</h2>
+      <p class="sec__lede">마크다운이면 됩니다. 머리글(#)로 섹션을 찾고, 코드 블록의 명령과 경로를 읽습니다. 검사는 브라우저 안에서만 돌고, 문서는 저장되지 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>지침 문서</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".md,.txt,.mdc,text/markdown,text/plain"><span>파일 선택</span></label>
+        <button class="btn small ghost" id="sample-flawed" type="button">표본 — 고칠 것 투성이</button>
+        <button class="btn small ghost" id="sample-good" type="button">표본 — 통과하는 지침</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">검사하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="brief-text">지침 문서</label>
+      <textarea id="brief-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint">비밀값처럼 보이는 문자열은 값을 화면에 다시 쓰지 않고 위치와 종류만 셉니다. 검사기는 문서를 네트워크로 보내지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="diagnosis" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 진단</p>
+      <h2 id="score-title">무엇이 실행을 막는가</h2>
+      <p class="sec__lede">차단은 그대로 두면 에이전트가 멈추거나 잘못 실행하는 자리입니다 — 미확정 표식, 비밀값, 상충하는 지시, 6,000토큰 초과. 주의는 실행은 되지만 결과가 흔들리는 자리입니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>채점</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-block">0</b><span>차단</span></li>
+          <li><b id="c-warn">0</b><span>주의</span></li>
+          <li><b id="c-info">0</b><span>정보</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여섯 축</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axes"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="blocker" aria-pressed="false" type="button">차단</button>
+          <button class="seg" data-sev="warn" aria-pressed="false" type="button">주의</button>
+          <button class="seg" data-sev="info" aria-pressed="false" type="button">정보</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="axes" class="sec" aria-labelledby="axes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 축</p>
+      <h2 id="axes-title">여섯 축과 그 근거</h2>
+      <p class="sec__lede">축은 「있음/없음」만 봅니다. 있으면 근거가 된 줄을, 없으면 붙일 골격을 보여 줍니다. 판정 기준은 아래 규칙 절에 적어 두었습니다.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="grid" id="axis-table">
+        <thead><tr><th>축</th><th>상태</th><th>근거</th><th>다음 할 일</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="draft" class="sec sec--alt" aria-labelledby="draft-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 골격</p>
+      <h2 id="draft-title">빠진 섹션의 골격</h2>
+      <p class="sec__lede">빠진 축의 제목과 한 줄 안내만 붙입니다. 프로젝트 사실은 지어내지 않으므로, 안내를 실제 내용으로 바꾸는 일은 사람이 합니다.</p>
+    </div>
+    <div class="panel">
+      <div class="panel__head"><h3>붙여 넣을 골격</h3><span class="panel__note" id="draft-note">—</span></div>
+      <pre class="skeleton" id="skeleton"><code>—</code></pre>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-skeleton" type="button">골격 복사</button>
+        <button class="btn small ghost" id="export-skeleton" type="button">골격 .md 저장</button>
+        <button class="btn small ghost" id="export-merged" type="button">원문 + 골격 저장</button>
+        <button class="btn small ghost" id="export-report" type="button">진단 .md 저장</button>
+      </div>
+      <p class="hint" id="copy-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(문자 수·줄 수·추정 토큰·판정 규칙)을 함께 적습니다. 추정 토큰은 정확한 토크나이저가 아니라 예산 감각용입니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 규칙</p>
+      <h2 id="method-title">무엇을 판정하고, 무엇은 하지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>실행 가능성만 봄</h3>
+        <p>문장이 좋은지는 보지 않습니다. 에이전트가 그 문장으로 실행할 수 있는지만 봅니다 — 경로가 있는지, 명령이 붙어 있는지, 확정됐는지.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>고쳐 쓰지 않음</h3>
+        <p>자동 수정은 하지 않습니다. 빠진 섹션의 제목과 안내만 붙입니다. 프로젝트 사실을 지어내면 지침이 아니라 거짓말이 됩니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>비밀값은 세기만</h3>
+        <p>키처럼 보이는 문자열은 위치와 종류만 세고 값은 다시 쓰지 않습니다. 진단 파일에도 마스킹해서 남깁니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3d34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>붙여넣은 문서는 어디로도 전송되지 않고 저장되지도 않습니다. 이 페이지는 서버 없이 브라우저에서만 계산합니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Briefcheck</strong>
+        <p>에이전트에 주는 지침이 실행 가능한지 검사하는 정적 페이지입니다. 여섯 축과 실행을 막는 자리만 보고, 문서를 고쳐 쓰거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/briefcheck">GitHub 저장소</a>
+        <a href="https://github.com/changgi/briefcheck/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/briefcheck/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 문서를 검사합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g4" defer></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

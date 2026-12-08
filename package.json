@@ -1,0 +1,17 @@
+{
+  "name": "briefcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "에이전트 지침(CLAUDE.md·AGENTS.md) 검사 — 여섯 축·차단 항목·골격 (정적 페이지, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "test:watch": "vitest",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}
