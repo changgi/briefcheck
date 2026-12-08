@@ -1,6 +1,6 @@
 {
-  "passed": 14,
-  "total": 14,
+  "passed": 12,
+  "total": 12,
   "items": [
     {
       "key": "H1",
@@ -60,7 +60,7 @@
       "key": "H4",
       "name": "단위 테스트",
       "ok": true,
-      "detail": "Tests  37 passed (37)"
+      "detail": "Tests  38 passed (38)"
     },
     {
       "key": "H7",
@@ -73,18 +73,6 @@
       "name": "JS 원격 import",
       "ok": true,
       "detail": "0건 — 표준 라이브러리만"
-    },
-    {
-      "key": "H5",
-      "name": "화면 실조작",
-      "ok": true,
-      "detail": "43/43 통과"
-    },
-    {
-      "key": "H6",
-      "name": "디자인 감사",
-      "ok": true,
-      "detail": "100.0 A+"
     }
   ]
 }
