@@ -247,7 +247,7 @@ function renderScore(res) {
 }
 
 function renderAxes(res) {
-  $("#axes").innerHTML = res.sections.map((s) => `
+  $("#axis-bars").innerHTML = res.sections.map((s) => `
     <div class="axis" data-on="${s.present ? 1 : 0}">
       <span class="axis__name">${esc(KO ? s.ko : s.en)}</span>
       <span class="axis__track"><i style="width:${s.present ? 100 : 6}%"></i></span>
@@ -339,7 +339,7 @@ function renderEmpty() {
   $("#gate").dataset.pass = "";
   $("#gate").textContent = t.gateNone;
   ["#c-block", "#c-warn", "#c-info"].forEach((s) => { $(s).textContent = "0"; });
-  $("#axes").innerHTML = "";
+  $("#axis-bars").innerHTML = "";
   $("#findings").innerHTML = "";
   $("#axis-table tbody").innerHTML = "";
   $("#skeleton code").textContent = "—";

@@ -182,7 +182,7 @@ def main() -> int:
         page.wait_for_function("document.querySelector('#score').textContent.trim() !== '—'", timeout=25000)
         check("영문판 lang=en", page.evaluate("document.documentElement.lang") == "en")
         check("영문판 h1 하나", page.locator("h1").count() == 1)
-        check("영문판 축 이름", "Verification" in page.inner_text("#axes"), page.inner_text("#axes").replace("\n", " ")[:60])
+        check("영문판 축 이름", "Verification" in page.inner_text("#axis-bars"), page.inner_text("#axis-bars").replace("\n", " ")[:60])
         en_report = page.inner_text("#report-body")
         check("영문판 보고서에 한글 없음", not HANGUL.search(en_report), en_report[:70].replace("\n", " "))
         check("영문판 점수 계산됨", page.inner_text("#score") not in ("", "—"), page.inner_text("#score"))
